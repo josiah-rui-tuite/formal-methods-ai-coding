@@ -1,0 +1,47 @@
+\begin{zsection}
+  \SECTION ticketwrong \parents standard\_toolkit
+\end{zsection}
+
+\begin{zed}
+  PERSON == 1 \upto 2
+\end{zed}
+
+\begin{schema}{Sales}
+  held : PERSON \fun \nat
+\end{schema}
+
+\begin{schema}{Init}
+  Sales~'
+\where
+  held' = \{ 1 \mapsto 0, 2 \mapsto 0 \}
+\end{schema}
+
+\begin{schema}{BuyPerOrder}
+  \Delta Sales \\
+  p? : PERSON \\
+  n? : \nat
+\where
+  n? \leq 2 \\
+  held' = held \oplus \{ p? \mapsto held~p? + n? \}
+\end{schema}
+
+\begin{schema}{BuyInTotal}
+  \Delta Sales \\
+  p? : PERSON \\
+  n? : \nat
+\where
+  held~p? + n? \leq 2 \\
+  held' = held \oplus \{ p? \mapsto n? \}
+\end{schema}
+
+\begin{schema}{RefuseInTotal}
+  \Xi Sales \\
+  p? : PERSON \\
+  n? : \nat
+\where
+  held~p? + n? > 2
+\end{schema}
+
+\begin{zed}
+  OrderInTotal == BuyInTotal \lor RefuseInTotal
+\end{zed}

@@ -1,0 +1,104 @@
+\begin{zsection}
+  \SECTION shop \parents standard\_toolkit
+\end{zsection}
+
+% 人は 1 から 3 の番号、定員は 3 席、チケット1枚の価格は 1005 円（例を作るための値）
+
+\begin{zed}
+  PERSON == 1 \upto 3
+\end{zed}
+
+\begin{zed}
+  Cap == 3
+\end{zed}
+
+\begin{zed}
+  Price == 1005
+\end{zed}
+
+% Z1 予約した枚数の合計は、定員を超えない（要件5）
+% Z2 チケットを持つ人は会員だけ（要件2の前半）
+\begin{schema}{Shop}
+  members : \power PERSON \\
+  held : PERSON \fun \nat \\
+  reserved : \nat
+\where
+  reserved = held~1 + held~2 + held~3 \\
+  reserved \leq Cap \\
+  \forall q : PERSON | held~q > 0 @ q \in members
+\end{schema}
+
+\begin{schema}{Init}
+  Shop~'
+\where
+  members' = \emptyset \\
+  held' = PERSON \cross \{ 0 \} \\
+  reserved' = 0
+\end{schema}
+
+% Z3 会員の登録は1人に1つ（要件2の後半）
+\begin{schema}{Register}
+  \Delta Shop \\
+  p? : PERSON
+\where
+  p? \notin members \\
+  members' = members \cup \{ p? \} \\
+  held' = held \\
+  reserved' = reserved
+\end{schema}
+
+% Z4 クーポンは1回の申し込みに1枚まで（要件10の前半）。k? は使うクーポンの枚数
+% Z5 クーポンの額は1円以上1,000円以下（要件10の後半）。クーポンを使わないときは c? = 0
+% Z6 合計金額 = 価格 * 枚数（要件6）
+% Z7 割引の額 = 合計金額の10%、1円未満は切り捨て（要件7）
+% Z8 支払額 = 合計金額 - 割引の額 - クーポンの額（要件8）
+% Z9 引いた結果が0円を下回るときは0円（要件9）
+\begin{schema}{Charge}
+  n? : \nat \\
+  k? : \nat \\
+  c? : \nat \\
+  total! : \nat \\
+  disc! : \nat \\
+  pay! : \nat
+\where
+  k? \leq 1 \\
+  (k? = 0 \land c? = 0) \lor (k? = 1 \land 1 \leq c? \land c? \leq 1000) \\
+  total! = Price * n? \\
+  disc! = (total! * 10) \div 100 \\
+  (total! - disc! - c? \geq 0 \land pay! = total! - disc! - c?) \lor (total! - disc! - c? < 0 \land pay! = 0)
+\end{schema}
+
+% 解釈A: 「1人2枚まで」は1回の申し込みの枚数
+% Z10 申し込むのは会員だけ（要件2の前半）
+% Z11A 1回の申し込みは1枚以上2枚以下（要件3。1枚以上は1回目の確認の答え3）
+% Z12 残席が申し込みの枚数より少ないときは断る（要件4）
+\begin{schema}{ApplyA}
+  \Delta Shop \\
+  p? : PERSON \\
+  Charge
+\where
+  p? \in members \\
+  1 \leq n? \\
+  n? \leq 2 \\
+  n? \leq Cap - reserved \\
+  members' = members \\
+  held' = held \oplus \{ p? \mapsto held~p? + n? \} \\
+  reserved' = reserved + n?
+\end{schema}
+
+% 解釈B: 「1人2枚まで」は1人が持つ枚数の合計（1回目の確認で、こちらに決まった）
+% Z11B 1人が持つ枚数の合計は2枚以下（要件3）
+\begin{schema}{ApplyB}
+  \Delta Shop \\
+  p? : PERSON \\
+  Charge
+\where
+  p? \in members \\
+  1 \leq n? \\
+  n? \leq 2 \\
+  held~p? + n? \leq 2 \\
+  n? \leq Cap - reserved \\
+  members' = members \\
+  held' = held \oplus \{ p? \mapsto held~p? + n? \} \\
+  reserved' = reserved + n?
+\end{schema}

@@ -1,0 +1,30 @@
+-- チケットの購入上限の2つの解釈（第3章の例）
+class Ticket
+instance variables
+  held : nat := 0;
+operations
+  -- 1回の注文につき2枚まで
+  public BuyPerOrder : nat ==> ()
+  BuyPerOrder(n) == held := held + n
+  pre n <= 2;
+
+  -- 合計で2枚まで
+  public BuyInTotal : nat ==> ()
+  BuyInTotal(n) == held := held + n
+  pre held + n <= 2;
+
+  -- 2枚の注文を2回続ける
+  public TwicePerOrder : () ==> nat
+  TwicePerOrder() == (
+    BuyPerOrder(2);
+    BuyPerOrder(2);
+    return held
+  );
+
+  public TwiceInTotal : () ==> nat
+  TwiceInTotal() == (
+    BuyInTotal(2);
+    BuyInTotal(2);
+    return held
+  );
+end Ticket

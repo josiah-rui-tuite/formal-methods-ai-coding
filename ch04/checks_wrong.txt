@@ -1,0 +1,15 @@
+# 設計: design_fixed.md
+# 条件: NoOverbooking = 予約した人数は定員を超えない
+# 操作: Reserve = 残席を確認して予約を確定する
+# 操作: Check = 残席を確認する
+# 操作: Confirm = 予約を確定する
+# 言葉: state = 進み具合
+# 言葉: start = 確認の前
+# 言葉: checked = 確認済み
+# 言葉: booked = 確定済み
+# 言葉: 1番 = 申し込みA
+# 言葉: 2番 = 申し込みB
+# 言葉: NumGuests = 申し込みの件数
+# 言葉: Seats = 定員
+check 調べる設計 SeatFixedWeak.tla NumGuests=2 Seats=1
+check わざと誤った設計 SeatWeak.tla NumGuests=2 Seats=1

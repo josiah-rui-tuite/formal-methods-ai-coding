@@ -1,0 +1,41 @@
+\begin{zsection}
+  \SECTION shelf \parents standard\_toolkit
+\end{zsection}
+
+\begin{schema}{Shelf}
+  count : \nat
+\where
+  count \leq 10
+\end{schema}
+
+\begin{schema}{Init}
+  Shelf~'
+\where
+  count' = 0
+\end{schema}
+
+\begin{schema}{Receive}
+  \Delta Shelf \\
+  n? : \nat
+\where
+  count' = count + n?
+\end{schema}
+
+\begin{schema}{Ship}
+  \Delta Shelf \\
+  n? : \nat
+\where
+  n? \leq count \\
+  count' = count - n?
+\end{schema}
+
+\begin{schema}{RefuseShip}
+  \Xi Shelf \\
+  n? : \nat
+\where
+  n? > count
+\end{schema}
+
+\begin{zed}
+  OrderShip == Ship \lor RefuseShip
+\end{zed}

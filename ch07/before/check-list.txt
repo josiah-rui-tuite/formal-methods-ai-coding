@@ -1,0 +1,4 @@
+# 保存した検査の一覧。1行に1つずつ、次の順に書く
+# 検査のファイル | 検査を実行するコマンド | 検査の対象のコード | 対象のコードとの関係（直接動かす か 照合が必要）
+test_pay.py | python -m pytest test_pay.py -q --tb=short | pay.py | 直接動かす
+pay.dfy | dafny verify pay.dfy | pay.py | 照合が必要

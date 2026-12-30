@@ -1,0 +1,21 @@
+load ticket.tex
+
+# 言葉: held' = 注文の後の購入枚数
+# 言葉: 1番 = 注文する人
+# 言葉: 2番 = ほかの人
+
+# 例: 断る動作を加えた仕様 まだ1枚も買っていない人が2枚注文する
+# 期待: held' = {1: 2, 2: 0}
+do [ OrderInTotal | held = \{ 1 \mapsto 0 , 2 \mapsto 0 \} \land p? = 1 \land n? = 2 ]
+
+# 例: 断る動作を加えた仕様 これまでに1枚買った人が1枚注文する
+# 期待: held' = {1: 2, 2: 0}
+do [ OrderInTotal | held = \{ 1 \mapsto 1 , 2 \mapsto 0 \} \land p? = 1 \land n? = 1 ]
+
+# 例: 断る動作を加えた仕様 これまでに1枚買った人が2枚注文する
+# 期待: held' = {1: 1, 2: 0}
+do [ OrderInTotal | held = \{ 1 \mapsto 1 , 2 \mapsto 0 \} \land p? = 1 \land n? = 2 ]
+
+# 例: 断る動作を加えた仕様 これまでに2枚買った人が2枚注文する
+# 期待: held' = {1: 2, 2: 0}
+do [ OrderInTotal | held = \{ 1 \mapsto 2 , 2 \mapsto 0 \} \land p? = 1 \land n? = 2 ]

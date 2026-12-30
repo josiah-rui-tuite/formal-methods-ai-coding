@@ -1,0 +1,38 @@
+# 保存した検査を GitHub Actions で実行する設定の例
+# GitHub Actions で実際に実行して確認したものではない
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: microsoft
+          java-version: "21"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Hypothesis と pytest のインストール
+        run: >-
+          python -m pip install
+          hypothesis==6.177.0 pytest==9.2.0
+      - name: CZT、TLC、Dafny のダウンロード
+        run: .\samples\appE\get_tools.ps1
+      - name: 保存した検査の実行
+        env:
+          CZT_JAR: ${{ github.workspace }}\tools\czt.jar
+          TLA2TOOLS_JAR: >-
+            ${{ github.workspace }}\tools\tla2tools.jar
+          DAFNY: >-
+            ${{ github.workspace }}\tools\dafny\Dafny.exe
+        run: >-
+          python samples\appE\run_checks.py
+          samples\appE\checks.json

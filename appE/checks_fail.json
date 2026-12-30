@@ -1,0 +1,10 @@
+[
+  {"kind": "z_typecheck", "folder": "appA", "file": "ticketbad.tex"},
+  {"kind": "zlive", "folder": "ch03", "file": "ticket.tex",
+   "input": "appE/buy_per_order.txt", "expected": "appE/expected.txt"},
+  {"kind": "tlc", "folder": "ch04", "file": "Seat.tla"},
+  {"kind": "pytest", "folder": "ch05/before", "file": "test_pay.py"},
+  {"kind": "dafny", "folder": "ch06", "file": "pay_bad.dfy"},
+  {"kind": "pytest", "folder": "ch07/after", "file": "test_pay.py"},
+  {"kind": "dafny", "folder": "ch07/after", "file": "pay.dfy"}
+]

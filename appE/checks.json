@@ -1,0 +1,18 @@
+[
+  {"kind": "z_typecheck", "folder": "ch03",
+   "file": "ticket.tex", "count": 7},
+  {"kind": "zlive", "folder": "ch03",
+   "file": "ticket.tex",
+   "input": "appE/order_in_total.txt",
+   "expected": "appE/expected.txt"},
+  {"kind": "tlc", "folder": "ch04",
+   "file": "SeatFixed.tla", "count": 3},
+  {"kind": "pytest", "folder": "ch05/after",
+   "file": "test_pay.py", "count": 2},
+  {"kind": "dafny", "folder": "ch06",
+   "file": "pay_expected.dfy", "count": 2},
+  {"kind": "pytest", "folder": "ch07/before",
+   "file": "test_pay.py", "count": 2},
+  {"kind": "dafny", "folder": "ch07/before",
+   "file": "pay.dfy", "count": 2}
+]

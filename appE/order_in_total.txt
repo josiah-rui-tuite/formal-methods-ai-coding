@@ -1,0 +1,3 @@
+do Init
+; [ OrderInTotal | p? = 1 \land n? = 2 ]
+; [ OrderInTotal | p? = 1 \land n? = 2 ]

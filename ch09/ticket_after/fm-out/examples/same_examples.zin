@@ -1,0 +1,16 @@
+load shop.tex
+do Init
+; [ Register | p? = 1 ]
+; [ ApplyB | p? = 1 \land n? = 2 \land k? = 0 \land c? = 0 ]
+do Init
+; [ Register | p? = 1 ]
+; [ ApplyB | p? = 1 \land n? = 1 \land k? = 0 \land c? = 0 ]
+; [ ApplyB | p? = 1 \land n? = 1 \land k? = 0 \land c? = 0 ]
+do Init
+; [ Register | p? = 1 ]
+; [ ApplyB | p? = 1 \land n? = 1 \land k? = 0 \land c? = 0 ]
+; [ ApplyB | p? = 1 \land n? = 2 \land k? = 0 \land c? = 0 ]
+do Init
+; [ Register | p? = 1 ]
+; [ ApplyB | p? = 1 \land n? = 2 \land k? = 0 \land c? = 0 ]
+; [ ApplyB | p? = 1 \land n? = 1 \land k? = 0 \land c? = 0 ]

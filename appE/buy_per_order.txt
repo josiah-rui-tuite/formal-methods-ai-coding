@@ -1,0 +1,3 @@
+do Init
+; [ BuyPerOrder | p? = 1 \land n? = 2 ]
+; [ BuyPerOrder | p? = 1 \land n? = 2 ]
